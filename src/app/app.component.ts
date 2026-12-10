@@ -13,6 +13,7 @@ export class AppComponent {
 
 
   onSignUp() {
-    
+    console.log(this.SignUpFormRef)
+    this.SignUpFormRef.resetForm();
   }
 }

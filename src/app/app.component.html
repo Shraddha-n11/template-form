@@ -44,17 +44,43 @@
               <strong class="text-danger" *ngIf="email.hasError('minlength')">
                 Email must be at least 5 characters long.
               </strong>
-
-
             </div>
-          <div class="text-center">
+          
+
+          <div>
+            <div class="form-group">
+              <label for="Answer">Please Select Security Question</label> 
+              <select class="form-control" name="select" #select="ngModel" ngModel required select>
+                <option value="">Select</option>
+                <option value="MotherName">Mother Name</option>
+                <option value="FatherName">Father Name</option>
+              </select>
+              <strong class="text-danger" *ngIf="select.touched && select.hasError ('required')">Please select any question</strong>
+              <br>
+              <label for="Answer">Answer</label>
+              <input type="text" class="form-control" name="Answer" id="Answer" #Answer="ngModel" ngModel required Answer>
+              <strong class="text-danger" *ngIf="Answer.touched && Answer.hasError ('required')">Answer is required feild</strong>
+            </div>
+            <div class="form-group">
+              <label for="isSubscribe">
+                <input type="checkbox" name="isSubscribe" id="isSubscribe" #isSubscribe="ngModel" ngModel>
+                Subscribe for more Info
+              </label>
+            </div>
+            <div class="form-group">
+              <label for="mocSMS" class="mr-2">
+               <input type="radio" value="SMS" name="modeofcontact" ngModel>SMS
+              </label>
+
+              <label for="mocphone" class="mr-2">
+               <input type="radio" value="phone" name="modeofcontact"ngModel>Phone
+              </label>
+            </div>
+          </div>
+         <div class="text-center">
           <button class="btn btn-sm btn-primary">Sign Up</button>
           </div>
-
-
-
-
-          </form>
+         </form>
         </div>
       </div>
     </div>
